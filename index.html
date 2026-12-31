@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BodyVate by SKYWARD — Smart BMI, Macros &amp; Daily Health Tracker</title>
+  <meta name="description" content="Calculate BMI, Ideal Weight (4 clinical formulas), Body Fat %, BMR, TDEE, Daily Macros &amp; Hydration in seconds. 100% private &amp; offline on Android." />
+  <meta property="og:title" content="BodyVate by SKYWARD — Smart BMI &amp; Health Tracker" />
+  <meta property="og:description" content="Smart BMI, Body Fat, BMR, Macros &amp; Water Tracker — 100% private &amp; offline on Android." />
+  <meta property="og:image" content="assets/og_preview.png" />
+  <link rel="icon" type="image/png" href="assets/app_logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b1116;
+      --surface: #131c24;
+      --surface-2: #1a2630;
+      --text: #f3f7fa;
+      --muted: #9eb0bf;
+      --accent: #4caf50;
+      --accent-2: #66bb6a;
+      --accent-soft: rgba(76, 175, 80, 0.14);
+      --gold: #ffb300;
+      --border: rgba(255, 255, 255, 0.09);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Sora', 'Alexandria', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 18% 8%, rgba(76, 175, 80, 0.22), transparent 40%),
+        radial-gradient(circle at 85% 22%, rgba(38, 166, 154, 0.16), transparent 38%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Sticky Navbar */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(11, 17, 22, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 800;
+      font-size: 20px;
+    }
+    .brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: #fff;
+      padding: 2px;
+    }
+    .brand small {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--accent-2);
+      letter-spacing: 1px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .lang-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .lang-btn:hover { border-color: var(--accent); color: var(--accent-2); }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14.5px;
+      padding: 11px 22px;
+      border-radius: 14px;
+      box-shadow: 0 10px 28px rgba(76, 175, 80, 0.32);
+      transition: transform 0.2s, background 0.2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); background: #43a047; }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 14.5px;
+      padding: 11px 20px;
+      border-radius: 14px;
+      transition: 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent-2); }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 64px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(76, 175, 80, 0.4);
+      color: #a5d6a7;
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(34px, 4.6vw, 54px);
+      line-height: 1.18;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero p {
+      font-size: 17px;
+      color: var(--muted);
+      margin-bottom: 28px;
+      max-width: 560px;
+    }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 26px; }
+    .hero-cta .btn-primary { padding: 14px 28px; font-size: 15.5px; }
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+    .trust-row span { display: inline-flex; align-items: center; gap: 6px; }
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+    .hero-glow {
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      background: radial-gradient(circle, rgba(76,175,80,0.34), transparent 70%);
+      filter: blur(42px);
+      z-index: 0;
+    }
+    .hero-phone {
+      position: relative;
+      z-index: 1;
+      width: min(320px, 85vw);
+      border-radius: 34px;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.65);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+    }
+
+    /* Sections */
+    section { padding: 68px 0; }
+    .sec-head { text-align: center; max-width: 680px; margin: 0 auto 44px; }
+    .sec-head h2 {
+      font-size: clamp(26px, 3.4vw, 38px);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .sec-head p { color: var(--muted); font-size: 15.5px; }
+
+    /* Features Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: transform 0.22s, border-color 0.22s;
+    }
+    .card:hover { transform: translateY(-4px); border-color: rgba(76,175,80,0.45); }
+    .card-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      color: var(--accent-2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin-bottom: 14px;
+    }
+    .card h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+    .card p { font-size: 14px; color: var(--muted); }
+
+    /* Screenshots Gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(210px, 1fr));
+      gap: 18px;
+      overflow-x: auto;
+      padding-bottom: 12px;
+      scroll-snap-type: x mandatory;
+    }
+    .gallery img {
+      width: 100%;
+      border-radius: 22px;
+      border: 1px solid var(--border);
+      scroll-snap-align: start;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+      transition: transform 0.25s;
+    }
+    .gallery img:hover { transform: scale(1.025); }
+
+    /* Free vs Pro */
+    .pro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .plan-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 30px;
+    }
+    .plan-card.pro {
+      background: linear-gradient(155deg, rgba(76,175,80,0.16), rgba(255,179,0,0.08) 60%, var(--surface));
+      border: 1.5px solid rgba(255, 179, 0, 0.45);
+    }
+    .plan-tag {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .plan-tag.free { background: rgba(255,255,255,0.08); color: var(--muted); }
+    .plan-tag.gold { background: rgba(255,179,0,0.2); color: var(--gold); }
+    .plan-card h3 { font-size: 24px; margin-bottom: 14px; }
+    .plan-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .plan-list li {
+      font-size: 14.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .check { color: var(--accent-2); font-weight: 800; }
+
+    /* Privacy Banner */
+    .privacy-box {
+      background: linear-gradient(135deg, rgba(76,175,80,0.15), rgba(19,28,36,0.9));
+      border: 1px solid rgba(76,175,80,0.35);
+      border-radius: 28px;
+      padding: 40px 34px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .privacy-box h2 { font-size: 28px; margin-bottom: 8px; }
+    .privacy-box p { color: var(--muted); max-width: 620px; font-size: 15px; }
+
+    /* FAQ */
+    .faq { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 22px;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 15.5px;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    summary::after { content: '+'; color: var(--accent-2); font-size: 20px; }
+    details[open] summary::after { content: '−'; }
+    details p { margin-top: 10px; color: var(--muted); font-size: 14px; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0 48px;
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
+    .footer-links a:hover { color: var(--accent-2); }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; text-align: center; padding-top: 44px; }
+      .hero p { margin-left: auto; margin-right: auto; }
+      .hero-cta, .trust-row { justify-content: center; }
+      .grid-3 { grid-template-columns: 1fr; }
+      .pro-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/app_logo.png" alt="BodyVate Logo" />
+        <span>BodyVate <small>BY SKYWARD</small></span>
+      </a>
+      <div class="nav-links">
+        <a href="#features" data-i18n="nav_features">Features</a>
+        <a href="#screenshots" data-i18n="nav_screens">Screenshots</a>
+        <a href="#pro" data-i18n="nav_pro">BodyVate Pro</a>
+        <a href="privacy-policy.html" data-i18n="nav_privacy">Privacy Policy</a>
+        <a href="terms-and-conditions.html" data-i18n="nav_terms">Terms</a>
+      </div>
+      <div class="nav-actions">
+        <button id="langToggle" class="lang-btn" type="button">العربية</button>
+        <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.bmi.medivate" target="_blank" rel="noopener" data-i18n="nav_download">Get App</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <div class="pill-badge" data-i18n="hero_badge">Version 2.0 • Free on Google Play</div>
+        <h1 data-i18n="hero_title">Smart BMI &amp; <span>Health Tracker</span> in Seconds</h1>
+        <p data-i18n="hero_sub">Calculate BMI, 4 clinical Ideal Weight formulas, Body Fat %, BMR, TDEE, Daily Macros &amp; Hydration — 100% private and stored locally on your device.</p>
+        <div class="hero-cta">
+          <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.bmi.medivate" target="_blank" rel="noopener" data-i18n="cta_play">Download on Google Play</a>
+          <a class="btn-outline" href="#features" data-i18n="cta_explore">Explore Features</a>
+        </div>
+        <div class="trust-row">
+          <span data-i18n="trust_1">✓ 100% Offline Privacy</span>
+          <span data-i18n="trust_2">✓ 8 Languages Supported</span>
+          <span data-i18n="trust_3">✓ PIN &amp; Fingerprint Lock</span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-glow"></div>
+        <img id="heroImg" class="hero-phone" src="assets/en/01_calculator.png" alt="BodyVate App Preview" />
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features">
+      <div class="sec-head">
+        <h2 data-i18n="feat_heading">Everything You Need in One Clean App</h2>
+        <p data-i18n="feat_sub">Designed for speed, accuracy, and effortless daily health tracking.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">📊</div>
+          <h3 data-i18n="f1_t">Smart BMI &amp; Sliders</h3>
+          <p data-i18n="f1_p">Instant WHO BMI gauge with smooth sliders, +/− steppers, and automatic Metric ↔ Imperial conversion.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">⚖️</div>
+          <h3 data-i18n="f2_t">4 Ideal Weight Formulas</h3>
+          <p data-i18n="f2_p">Compare Devine, Robinson, Miller, and Hamwi clinical formulas side by side in one clear card.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🔥</div>
+          <h3 data-i18n="f3_t">BMR, TDEE &amp; Macros</h3>
+          <p data-i18n="f3_p">Calculate daily calorie needs (Mifflin-St Jeor &amp; Harris-Benedict) plus Balanced, Fat Loss, Muscle &amp; Keto macros.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">💧</div>
+          <h3 data-i18n="f4_t">Daily Water Tracker</h3>
+          <p data-i18n="f4_p">Log daily hydration in cups with customizable local reminders that respect night quiet hours.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">📈</div>
+          <h3 data-i18n="f5_t">History, Chart &amp; 12 Badges</h3>
+          <p data-i18n="f5_p">Track your BMI trend chart, compare any 2 records side by side, add notes, and unlock 12 achievement badges.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">📄</div>
+          <h3 data-i18n="f6_t">PDF, CSV &amp; Story Cards</h3>
+          <p data-i18n="f6_p">Export styled PDF health reports, filter &amp; export full history to CSV/PDF, or share sleek result cards.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screenshots Gallery -->
+    <section id="screenshots">
+      <div class="sec-head">
+        <h2 data-i18n="scr_heading">Designed to Feel Effortless</h2>
+        <p data-i18n="scr_sub">Clean dark &amp; light themes, smooth animations, and crystal-clear health reports.</p>
+      </div>
+      <div class="gallery" id="gallery">
+        <img src="assets/en/01_calculator.png" alt="Calculator" />
+        <img src="assets/en/02_bmi_gauge.png" alt="BMI Gauge" />
+        <img src="assets/en/03_calories_macros.png" alt="Calories &amp; Macros" />
+        <img src="assets/en/04_share_card.png" alt="Share Card" />
+        <img src="assets/en/05_history_progress.png" alt="History &amp; Progress" />
+        <img src="assets/en/06_personalization.png" alt="Settings" />
+      </div>
+    </section>
+
+    <!-- Free vs Pro -->
+    <section id="pro">
+      <div class="sec-head">
+        <h2 data-i18n="pro_heading">Free Forever. Upgrade Anytime.</h2>
+        <p data-i18n="pro_sub">Every core calculation is free. Go Pro for zero ads and power tools.</p>
+      </div>
+      <div class="pro-grid">
+        <div class="plan-card">
+          <span class="plan-tag free" data-i18n="free_tag">FREE</span>
+          <h3 data-i18n="free_title">BodyVate Core</h3>
+          <ul class="plan-list">
+            <li><span class="check">✓</span> <span data-i18n="fr_1">WHO BMI Gauge &amp; 4 Ideal Weight formulas</span></li>
+            <li><span class="check">✓</span> <span data-i18n="fr_2">BMR, TDEE, Balanced Macros &amp; Heart Rate Zones</span></li>
+            <li><span class="check">✓</span> <span data-i18n="fr_3">Daily Hydration Tracker in cups + local reminders</span></li>
+            <li><span class="check">✓</span> <span data-i18n="fr_4">Home Screen Widget &amp; 8 languages</span></li>
+            <li><span class="check">✓</span> <span data-i18n="fr_5">Shareable Result Image Cards</span></li>
+          </ul>
+        </div>
+        <div class="plan-card pro">
+          <span class="plan-tag gold">PRO</span>
+          <h3>BodyVate Pro</h3>
+          <ul class="plan-list">
+            <li><span class="check">✓</span> <span data-i18n="pr_1">100% Ad-Free Experience</span></li>
+            <li><span class="check">✓</span> <span data-i18n="pr_2">Custom App Accent Colors</span></li>
+            <li><span class="check">✓</span> <span data-i18n="pr_3">Unlimited History, Compare Records &amp; Family Profiles</span></li>
+            <li><span class="check">✓</span> <span data-i18n="pr_4">Pro Macros (Fat Loss, Muscle, Keto) &amp; US Navy Body Fat</span></li>
+            <li><span class="check">✓</span> <span data-i18n="pr_5">Instant PDF Reports, CSV/PDF History Export &amp; PIN + Fingerprint Lock</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy First -->
+    <section>
+      <div class="privacy-box">
+        <div>
+          <h2 data-i18n="priv_title">100% Local-First Privacy</h2>
+          <p data-i18n="priv_desc">Your body measurements, BMI history, notes, family profiles, and Privacy PIN stay strictly on your Android device — never uploaded to external servers and never sold.</p>
+        </div>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <a class="btn-outline" href="privacy-policy.html" data-i18n="nav_privacy">Privacy Policy</a>
+          <a class="btn-outline" href="terms-and-conditions.html" data-i18n="nav_terms">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="sec-head">
+        <h2 data-i18n="faq_heading">Frequently Asked Questions</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary data-i18n="q1">Does BodyVate work offline?</summary>
+          <p data-i18n="a1">Yes! All calculations, history, water tracking, PDF/CSV exports, and local reminders work 100% offline.</p>
+        </details>
+        <details>
+          <summary data-i18n="q2">Is my health data uploaded to any server?</summary>
+          <p data-i18n="a2">No. Every measurement, profile, note, and PIN is stored locally on your device only. Uninstalling the app permanently deletes all local data.</p>
+        </details>
+        <details>
+          <summary data-i18n="q3">How do I restore my BodyVate Pro subscription on a new phone?</summary>
+          <p data-i18n="a3">Sign in with the same Google Play account and tap "Restore" in the BodyVate Pro screen — your active subscription or Lifetime purchase restores automatically.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 <strong>SKYWARD</strong> • BodyVate BMI &amp; Health Tracker</div>
+      <div class="footer-links">
+        <a href="privacy-policy.html" data-i18n="nav_privacy">Privacy Policy</a>
+        <a href="terms-and-conditions.html" data-i18n="nav_terms">Terms &amp; Conditions</a>
+        <a href="mailto:abdulrhmanhaney@gmail.com">abdulrhmanhaney@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const dict = {
+      en: {
+        nav_features: 'Features',
+        nav_screens: 'Screenshots',
+        nav_pro: 'BodyVate Pro',
+        nav_privacy: 'Privacy Policy',
+        nav_terms: 'Terms & Conditions',
+        nav_download: 'Get App',
+        hero_badge: 'Version 2.0 • Free on Google Play',
+        hero_title: 'Smart BMI &amp; <span>Health Tracker</span> in Seconds',
+        hero_sub: 'Calculate BMI, 4 clinical Ideal Weight formulas, Body Fat %, BMR, TDEE, Daily Macros &amp; Hydration — 100% private and stored locally on your device.',
+        cta_play: 'Download on Google Play',
+        cta_explore: 'Explore Features',
+        trust_1: '✓ 100% Offline Privacy',
+        trust_2: '✓ 8 Languages Supported',
+        trust_3: '✓ PIN &amp; Fingerprint Lock',
+        feat_heading: 'Everything You Need in One Clean App',
+        feat_sub: 'Designed for speed, accuracy, and effortless daily health tracking.',
+        f1_t: 'Smart BMI &amp; Sliders',
+        f1_p: 'Instant WHO BMI gauge with smooth sliders, +/− steppers, and automatic Metric ↔ Imperial conversion.',
+        f2_t: '4 Ideal Weight Formulas',
+        f2_p: 'Compare Devine, Robinson, Miller, and Hamwi clinical formulas side by side in one clear card.',
+        f3_t: 'BMR, TDEE &amp; Macros',
+        f3_p: 'Calculate daily calorie needs (Mifflin-St Jeor &amp; Harris-Benedict) plus Balanced, Fat Loss, Muscle &amp; Keto macros.',
+        f4_t: 'Daily Water Tracker',
+        f4_p: 'Log daily hydration in cups with customizable local reminders that respect night quiet hours.',
+        f5_t: 'History, Chart &amp; 12 Badges',
+        f5_p: 'Track your BMI trend chart, compare any 2 records side by side, add notes, and unlock 12 achievement badges.',
+        f6_t: 'PDF, CSV &amp; Story Cards',
+        f6_p: 'Export styled PDF health reports, filter &amp; export full history to CSV/PDF, or share sleek result cards.',
+        scr_heading: 'Designed to Feel Effortless',
+        scr_sub: 'Clean dark &amp; light themes, smooth animations, and crystal-clear health reports.',
+        pro_heading: 'Free Forever. Upgrade Anytime.',
+        pro_sub: 'Every core calculation is free. Go Pro for zero ads and power tools.',
+        free_tag: 'FREE',
+        free_title: 'BodyVate Core',
+        fr_1: 'WHO BMI Gauge &amp; 4 Ideal Weight formulas',
+        fr_2: 'BMR, TDEE, Balanced Macros &amp; Heart Rate Zones',
+        fr_3: 'Daily Hydration Tracker in cups + local reminders',
+        fr_4: 'Home Screen Widget &amp; 8 languages',
+        fr_5: 'Shareable Result Image Cards',
+        pr_1: '100% Ad-Free Experience',
+        pr_2: 'Custom App Accent Colors',
+        pr_3: 'Unlimited History, Compare Records &amp; Family Profiles',
+        pr_4: 'Pro Macros (Fat Loss, Muscle, Keto) &amp; US Navy Body Fat',
+        pr_5: 'Instant PDF Reports, CSV/PDF History Export &amp; PIN + Fingerprint Lock',
+        priv_title: '100% Local-First Privacy',
+        priv_desc: 'Your body measurements, BMI history, notes, family profiles, and Privacy PIN stay strictly on your Android device — never uploaded to external servers and never sold.',
+        faq_heading: 'Frequently Asked Questions',
+        q1: 'Does BodyVate work offline?',
+        a1: 'Yes! All calculations, history, water tracking, PDF/CSV exports, and local reminders work 100% offline.',
+        q2: 'Is my health data uploaded to any server?',
+        a2: 'No. Every measurement, profile, note, and PIN is stored locally on your device only. Uninstalling the app permanently deletes all local data.',
+        q3: 'How do I restore my BodyVate Pro subscription on a new phone?',
+        a3: 'Sign in with the same Google Play account and tap "Restore" in the BodyVate Pro screen — your active subscription or Lifetime purchase restores automatically.'
+      },
+      ar: {
+        nav_features: 'المميزات',
+        nav_screens: 'لقطات الشاشة',
+        nav_pro: 'BodyVate Pro',
+        nav_privacy: 'سياسة الخصوصية',
+        nav_terms: 'الشروط والأحكام',
+        nav_download: 'حمّل التطبيق',
+        hero_badge: 'الإصدار 2.0 • مجاناً على Google Play',
+        hero_title: 'حاسبة BMI الذكية و<span>متابعة صحتك</span> في ثوانٍ',
+        hero_sub: 'احسب مؤشر كتلة الجسم، 4 معادلات للوزن المثالي، نسبة الدهون، السعرات BMR/TDEE، الماكروز، وشرب الماء اليومي — بخصوصية 100% على جهازك فقط.',
+        cta_play: 'حمّله الآن من Google Play',
+        cta_explore: 'استكشف المميزات',
+        trust_1: '✓ خصوصية 100% أوفلاين',
+        trust_2: '✓ يدعم 8 لغات',
+        trust_3: '✓ قفل بالرمز والبصمة',
+        feat_heading: 'كل ما تحتاجه لصحتك في تطبيق واحد',
+        feat_sub: 'مصمم للسرعة والدقة والمتابعة اليومية السلسة بدون تعقيد.',
+        f1_t: 'حاسبة BMI وSliders سلسة',
+        f1_p: 'عداد BMI تفاعلي وفق معايير منظمة الصحة العالمية مع تحكم بالـ Sliders والتحويل التلقائي بين المتري والإمبراطوري.',
+        f2_t: '4 معادلات للوزن المثالي',
+        f2_p: 'قارن معادلات Devine وRobinson وMiller وHamwi الطبية في بطاقة واحدة واضحة.',
+        f3_t: 'السعرات والماكروز اليومية',
+        f3_p: 'احسب معدل الحرق BMR والسعرات TDEE وتوزيع البروتين والكارب والدهون لخطط المتوازن والتنشيف والتضخيم والكيتو.',
+        f4_t: 'متابعة شرب الماء بالتذكير',
+        f4_p: 'سجّل أكواب الماء اليومية بضغطة واحدة مع تذكيرات محلية ذكية تحترم ساعات النوم.',
+        f5_t: 'السجل والمخطط و12 شارة',
+        f5_p: 'تابع تطورك بالرسم البياني، قارن بين أي قياسين، أضف ملاحظاتك، وافتح 12 شارة إنجاز تحفيزية.',
+        f6_t: 'تقارير PDF وCSV وبطاقات',
+        f6_p: 'صدّر تقارير PDF احترافية، صدّر سجلك الكامل لـ Excel/CSV أو PDF، أو شارك بطاقة نتيجتك كصورة.',
+        scr_heading: 'تجربة استخدام مصممة بعناية',
+        scr_sub: 'وضع داكن وفاتح، أنيميشن سلس، وتقارير صحية واضحة جداً.',
+        pro_heading: 'مجاني للأبد. ورقّي وقتما تحب.',
+        pro_sub: 'كل الحسابات الأساسية مجانية بالكامل، ومع Pro استمتع بتجربة بدون إعلانات وأدوات احترافية.',
+        free_tag: 'مجاني',
+        free_title: 'النسخة الأساسية',
+        fr_1: 'عداد BMI و4 معادلات للوزن المثالي',
+        fr_2: 'معدل الحرق BMR والسعرات والماكروز المتوازنة ونبض القلب',
+        fr_3: 'متابع شرب الماء بالكوب + تذكيرات محلية',
+        fr_4: 'Widget للشاشة الرئيسية ودعم 8 لغات',
+        fr_5: 'بطاقات نتائج قابلة للمشاركة كصورة',
+        pr_1: 'تجربة خالية 100% من الإعلانات',
+        pr_2: 'تخصيص وتغيير ألوان التطبيق بالكامل',
+        pr_3: 'سجل غير محدود + مقارنة سجلين + ملفات للعائلة',
+        pr_4: 'خطط ماكروز Pro (تنشيف/تضخيم/كيتو) وطريقة US Navy للدهون',
+        pr_5: 'تصدير PDF وCSV فوري + قفل التطبيق بالرمز والبصمة',
+        priv_title: 'خصوصية 100% على جهازك فقط',
+        priv_desc: 'جميع قياساتك الصحية، سجلك، ملاحظاتك، ملفات عائلتك، ورمز الحماية محفوظة محلياً على هاتفك فقط — لا يتم رفعها أبداً لأي خوادم خارجية ولا بيعها.',
+        faq_heading: 'الأسئلة الشائعة',
+        q1: 'هل يعمل تطبيق BodyVate بدون إنترنت؟',
+        a1: 'نعم! جميع الحسابات والسجل ومتابعة الماء وتصدير PDF/CSV والتذكيرات المحلية تعمل 100% أوفلاين.',
+        q2: 'هل يتم رفع بياناتي الصحية لأي سيرفر؟',
+        a2: 'لا أبداً. جميع القياسات والملفات والملاحظات محفوظة محلياً على هاتفك فقط، وحذف التطبيق يزيل كافة البيانات نهائياً.',
+        q3: 'كيف أستعيد اشتراك BodyVate Pro على هاتف جديد؟',
+        a3: 'سجّل الدخول بنفس حساب Google Play واضغط "استعادة" من شاشة BodyVate Pro وسيتم تفعيل اشتراكك أو باقة مدى الحياة تلقائياً.'
+      }
+    };
+
+    let currentLang = 'en';
+    const screens = [
+      '01_calculator.png',
+      '02_bmi_gauge.png',
+      '03_calories_macros.png',
+      '04_share_card.png',
+      '05_history_progress.png',
+      '06_personalization.png'
+    ];
+
+    function applyLang(lang) {
+      currentLang = lang;
+      const isAr = lang === 'ar';
+      document.documentElement.lang = lang;
+      document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+      document.getElementById('langToggle').textContent = isAr ? 'English' : 'العربية';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[lang][key]) el.innerHTML = dict[lang][key];
+      });
+      document.getElementById('heroImg').src = `assets/${lang}/01_calculator.png`;
+      const imgs = document.querySelectorAll('#gallery img');
+      imgs.forEach((img, idx) => {
+        img.src = `assets/${lang}/${screens[idx]}`;
+      });
+    }
+
+    document.getElementById('langToggle').addEventListener('click', () => {
+      applyLang(currentLang === 'en' ? 'ar' : 'en');
+    });
+
+    if ((navigator.language || '').toLowerCase().startsWith('ar')) {
+      applyLang('ar');
+    }
+  </script>
+</body>
+</html>
